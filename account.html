@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account — Maison Élan</title>
+  <meta name="description" content="Sign in to your Maison Élan account to view orders, track deliveries and manage your details.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://maisonelan.com/account.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="My Account — Maison Élan">
+  <meta property="og:description" content="Orders, tracking and account details.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="account">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-14 lg:py-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+        <li><a href="index.html" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-graphite">Account</li>
+      </ol>
+    </nav>
+
+    <div class="flex flex-wrap items-end justify-between gap-6 border-b border-line pb-6">
+      <div>
+        <p class="eyebrow">Client account</p>
+        <h1 class="display-lg mt-2">My account</h1>
+      </div>
+      <button type="button" data-sign-out class="hidden text-[10px] uppercase tracking-widest2 text-graphite underline-offset-4 hover:underline" data-signed-in>
+        Sign out
+      </button>
+    </div>
+
+    <div id="account-setup-notice" hidden class="mt-6 border border-amber-200 bg-amber-50 px-4 py-3 text-[12px] leading-relaxed text-amber-900">
+      Accounts need a configured Supabase project. Add your project URL and anon key in <code>assets/js/env.js</code> to enable sign in, orders and tracking.
+    </div>
+
+    <div data-signed-out>
+      <div class="mt-8 flex gap-8 border-b border-line" role="tablist" aria-label="Account access">
+        <button type="button" role="tab" data-account-tab="signin" aria-selected="true" class="pb-4 text-[11px] uppercase tracking-widest2 text-ink">Sign in</button>
+        <button type="button" role="tab" data-account-tab="signup" aria-selected="false" class="pb-4 text-[11px] uppercase tracking-widest2 text-muted">Create account</button>
+      </div>
+
+      <div class="mt-10 grid gap-12 lg:grid-cols-[minmax(0,420px)_1fr] lg:gap-20">
+        <div>
+          <section data-account-section="signin">
+            <form id="signin-form" data-auth-form class="space-y-5" novalidate>
+              <div>
+                <label class="field-label" for="signin-email">Email</label>
+                <input class="field" id="signin-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label class="field-label" for="signin-password">Password</label>
+                <input class="field" id="signin-password" name="password" type="password" autocomplete="current-password" required>
+              </div>
+              <button type="submit" class="btn-solid w-full">Sign in</button>
+              <p class="text-[11px] text-muted">Forgot your password? Write to <a href="mailto:care@maisonelan.com" class="underline underline-offset-4 hover:text-ink" data-support-email>care@maisonelan.com</a> and we will help.</p>
+            </form>
+          </section>
+
+          <section data-account-section="signup" hidden>
+            <form id="signup-form" data-auth-form class="space-y-5" novalidate>
+              <div>
+                <label class="field-label" for="signup-name">Full name</label>
+                <input class="field" id="signup-name" name="full_name" type="text" autocomplete="name" required>
+              </div>
+              <div>
+                <label class="field-label" for="signup-email">Email</label>
+                <input class="field" id="signup-email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label class="field-label" for="signup-phone">Phone <span class="normal-case tracking-normal text-muted/70">(optional)</span></label>
+                <input class="field" id="signup-phone" name="phone" type="tel" autocomplete="tel">
+              </div>
+              <div>
+                <label class="field-label" for="signup-password">Password</label>
+                <input class="field" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+                <p class="mt-2 text-[10px] uppercase tracking-widest2 text-muted">At least 8 characters</p>
+              </div>
+              <button type="submit" class="btn-solid w-full">Create account</button>
+            </form>
+          </section>
+        </div>
+
+        <aside class="border-l-0 border-line lg:border-l lg:pl-16">
+          <p class="eyebrow">Why an account</p>
+          <ul class="mt-6 space-y-6 text-[13px] leading-relaxed text-graphite">
+            <li><span class="block text-[10px] uppercase tracking-widest2 text-clay">01</span><span class="mt-1 block">Private order history with every receipt in one place.</span></li>
+            <li><span class="block text-[10px] uppercase tracking-widest2 text-clay">02</span><span class="mt-1 block">Live tracking from our studio to your door.</span></li>
+            <li><span class="block text-[10px] uppercase tracking-widest2 text-clay">03</span><span class="mt-1 block">Your bag and wishlist, kept across devices.</span></li>
+          </ul>
+          <p class="mt-8 text-[11px] leading-relaxed text-muted">By creating an account you agree to our terms and privacy policy. We never sell your data.</p>
+        </aside>
+      </div>
+    </div>
+
+    <div data-signed-in hidden>
+      <div class="mt-8 flex flex-wrap gap-8 border-b border-line" role="tablist" aria-label="Account sections">
+        <button type="button" role="tab" data-account-tab="orders" aria-selected="true" class="pb-4 text-[11px] uppercase tracking-widest2 text-ink">Orders</button>
+        <button type="button" role="tab" data-account-tab="profile" aria-selected="false" class="pb-4 text-[11px] uppercase tracking-widest2 text-muted">Details</button>
+        <button type="button" role="tab" data-account-tab="wishlist" aria-selected="false" class="pb-4 text-[11px] uppercase tracking-widest2 text-muted">Saved</button>
+      </div>
+
+      <section data-account-section="orders" class="mt-10">
+        <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="display-md text-2xl">Welcome back, <span data-account-name>there</span></h2>
+            <p class="mt-1 text-[11px] text-muted" data-account-email></p>
+          </div>
+          <a href="track.html" class="text-[10px] uppercase tracking-widest2 underline-offset-4 hover:underline">Track an order</a>
+        </div>
+        <ul id="account-orders" class="space-y-3"></ul>
+      </section>
+
+      <section data-account-section="profile" hidden class="mt-10 max-w-lg">
+        <h2 class="display-md text-2xl">Your details</h2>
+        <form id="profile-form" class="mt-7 space-y-5" novalidate>
+          <div>
+            <label class="field-label" for="profile-name">Full name</label>
+            <input class="field" id="profile-name" name="full_name" type="text" data-profile-name autocomplete="name" required>
+          </div>
+          <div>
+            <label class="field-label" for="profile-phone">Phone</label>
+            <input class="field" id="profile-phone" name="phone" type="tel" data-profile-phone autocomplete="tel">
+          </div>
+          <div>
+            <label class="field-label" for="profile-email">Email</label>
+            <input class="field bg-sand/40" id="profile-email" type="email" data-profile-email readonly>
+            <p class="mt-2 text-[10px] uppercase tracking-widest2 text-muted">Contact client care to change your email</p>
+          </div>
+          <button type="submit" class="btn-solid">Save details</button>
+        </form>
+      </section>
+
+      <section data-account-section="wishlist" hidden class="mt-10">
+        <h2 class="display-md text-2xl">Saved pieces</h2>
+        <p class="mt-2 text-[12px] text-muted">Your wishlist is kept on this device.</p>
+        <a href="wishlist.html" class="btn-outline mt-6">Open wishlist</a>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wishlist — Maison Élan</title>
+  <meta name="description" content="Pieces you have saved from the Maison Élan collection.">
+  <link rel="canonical" href="https://maisonelan.com/wishlist.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Wishlist — Maison Élan">
+  <meta property="og:description" content="Pieces you have saved for later.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta itemprop="url" content="https://maisonelan.com/wishlist.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="wishlist">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-14 lg:py-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+        <li><a href="index.html" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-graphite">Wishlist</li>
+      </ol>
+    </nav>
+
+    <div class="flex items-end justify-between gap-6 border-b border-line pb-6">
+      <h1 class="display-lg">Wishlist</h1>
+      <p class="shrink-0 text-[11px] uppercase tracking-widest2 text-muted"><span data-wishlist-count>0</span> saved</p>
+    </div>
+
+    <div class="mx-auto mt-10 max-w-3xl">
+      <div id="wishlist-items"></div>
+      <p class="mt-8 text-[11px] leading-relaxed text-muted">
+        Saved pieces stay on this device. Sign in when you are ready to order, and your bag will follow you.
+      </p>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

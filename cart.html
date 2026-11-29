@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Bag — Maison Élan</title>
+  <meta name="description" content="Review the pieces in your Maison Élan bag, adjust quantities and continue to secure checkout.">
+  <link rel="canonical" href="https://maisonelan.com/cart.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Your Bag — Maison Élan">
+  <meta property="og:description" content="Review your selection and continue to secure checkout.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta property="og:url" content="https://maisonelan.com/cart.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="cart">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-12 lg:py-20">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+        <li><a href="index.html" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-graphite">Bag</li>
+      </ol>
+    </nav>
+
+    <div class="flex items-end justify-between gap-6 border-b border-line pb-6">
+      <h1 class="display-lg">Your bag</h1>
+      <p class="shrink-0 text-[11px] uppercase tracking-widest2 text-muted"><span data-cart-page-count>0</span> items</p>
+    </div>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+      <section aria-label="Items in your bag" id="cart-lines">
+        <div class="skeleton h-40 w-full"></div>
+      </section>
+
+      <aside data-summary-column class="lg:sticky lg:top-28 lg:self-start" aria-label="Order summary">
+        <div class="border border-line p-6 sm:p-8">
+          <h2 class="text-[11px] uppercase tracking-widest2">Order summary</h2>
+          <div id="cart-summary" class="mt-6"></div>
+        </div>
+        <div class="mt-6 space-y-4 border border-line p-6 text-[11px] leading-relaxed text-graphite">
+          <p class="flex items-start gap-3"><span class="mt-0.5 text-clay">01</span> Complimentary shipping on orders above ₹4,999.</p>
+          <p class="flex items-start gap-3"><span class="mt-0.5 text-clay">02</span> 30-day returns on unworn pieces with tags attached.</p>
+          <p class="flex items-start gap-3"><span class="mt-0.5 text-clay">03</span> Secure payments by Razorpay — UPI, cards and net banking.</p>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

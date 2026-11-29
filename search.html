@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search — Maison Élan</title>
+  <meta name="description" content="Search the Maison Élan collection of coats, tailoring, knitwear, denim and leather accessories.">
+  <meta name="robots" content="noindex, follow">
+  <link rel="canonical" href="https://maisonelan.com/search.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Search — Maison Élan">
+  <meta property="og:description" content="Search the collection.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="search">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-12 lg:py-16">
+    <nav aria-label="Breadcrumb" class="mb-8">
+      <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+        <li><a href="index.html" class="hover:text-ink">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-graphite">Search</li>
+      </ol>
+    </nav>
+
+    <div class="max-w-2xl">
+      <p class="eyebrow">Search</p>
+      <h1 class="display-lg mt-2" data-search-title>Search the collection</h1>
+      <form id="listing-search" class="mt-6 flex items-center gap-3 border-b border-ink pb-3" role="search">
+        <label for="q" class="sr-only">Search products</label>
+        <input id="q" name="q" type="search" placeholder="Wool coat, silk dress, linen…" class="w-full bg-transparent font-display text-xl placeholder:text-muted/60 focus:outline-none sm:text-2xl">
+        <button type="submit" class="btn-quiet shrink-0">Search</button>
+      </form>
+    </div>
+
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-b border-line pb-4">
+      <div class="flex flex-wrap items-center gap-3">
+        <label for="department-select" class="sr-only">Department</label>
+        <select id="department-select" class="border border-line bg-transparent px-3 py-2 text-[11px] uppercase tracking-widest2 text-graphite focus:border-ink focus:outline-none">
+          <option value="">All departments</option>
+          <option value="women">Women</option>
+          <option value="men">Men</option>
+          <option value="accessories">Accessories</option>
+        </select>
+        <p id="result-count" class="text-[11px] uppercase tracking-widest2 text-muted">—</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <label for="sort-select" class="sr-only">Sort by</label>
+        <select id="sort-select" class="border border-line bg-transparent px-3 py-2 text-[11px] uppercase tracking-widest2 text-graphite focus:border-ink focus:outline-none">
+          <option value="newest">Newest</option>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="mt-10" aria-label="Search results">
+      <div id="product-grid" class="grid grid-cols-2 gap-x-3 gap-y-9 sm:gap-x-5 lg:grid-cols-4"></div>
+      <div class="mt-12 flex justify-center">
+        <button type="button" id="load-more" class="btn-outline" hidden>Load more</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

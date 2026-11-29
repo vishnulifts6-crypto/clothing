@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Private surfaces
+Disallow: /admin/
+Disallow: /checkout.html
+Disallow: /cart.html
+Disallow: /account.html
+Disallow: /wishlist.html
+Disallow: /order-confirmation.html
+Disallow: /track.html
+Disallow: /search.html
+
+Sitemap: https://maisonelan.com/sitemap.xml

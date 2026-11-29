@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventory — Maison Élan Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="module" src="../assets/js/admin/main.js"></script>
+</head>
+<body data-admin-page="inventory" class="bg-bone">
+  <div id="admin-shell"></div>
+  <main class="lg:pl-64">
+    <div class="px-5 pt-8 sm:px-8">
+      <p class="text-[10px] uppercase tracking-widest2 text-muted">Stock</p>
+      <h2 class="mt-1 font-display text-3xl">Inventory</h2>
+      <p class="mt-2 max-w-xl text-[13px] text-graphite">Edit a variant's stock and press Enter or click away to save. Product totals update automatically.</p>
+    </div>
+
+    <div class="px-5 py-6 sm:px-8">
+      <div class="mb-5 flex flex-wrap items-center gap-3">
+        <input id="inventory-search" type="search" class="admin-input max-w-xs" placeholder="Search product, SKU, size…" aria-label="Search inventory">
+        <label class="flex items-center gap-2 text-[12px] text-graphite">
+          <input type="checkbox" id="inventory-low" class="h-4 w-4 accent-ink"> Low stock only (≤ 5)
+        </label>
+        <span id="inventory-count" class="ml-auto text-[11px] uppercase tracking-widest2 text-muted"></span>
+      </div>
+      <div id="admin-content" class="overflow-x-auto border border-line bg-white/50">
+        <p class="p-6 text-sm text-muted">Loading inventory…</p>
+      </div>
+      <p id="inventory-error" hidden class="mt-4 border border-rose-200 bg-rose-50 px-4 py-3 text-[12px] text-rose-700"></p>
+    </div>
+  </main>
+</body>
+</html>

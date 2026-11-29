@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout — Maison Élan</title>
+  <meta name="description" content="Complete your Maison Élan order with secure Razorpay payment.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://maisonelan.com/checkout.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Checkout — Maison Élan">
+  <meta property="og:description" content="Secure checkout with Razorpay.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="checkout">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-12 lg:py-16">
+    <div class="flex items-end justify-between gap-6 border-b border-line pb-6">
+      <div>
+        <p class="eyebrow">Secure checkout</p>
+        <h1 class="display-lg mt-2">Complete your order</h1>
+      </div>
+      <a href="cart.html" class="hidden shrink-0 text-[10px] uppercase tracking-widest2 text-graphite underline-offset-4 hover:underline sm:block">Back to bag</a>
+    </div>
+
+    <div id="checkout-setup" hidden class="mt-6 border border-amber-200 bg-amber-50 px-4 py-3 text-[12px] leading-relaxed text-amber-900">
+      This storefront is running in preview mode. Checkout, payments and order records need a configured Supabase project and Razorpay keys — nothing is charged while those are missing.
+    </div>
+
+    <div id="checkout-empty" hidden class="mt-10 border border-line px-6 py-16 text-center">
+      <h2 class="display-md text-2xl">Your bag is empty</h2>
+      <p class="mt-3 text-sm text-muted">Add a piece before heading to checkout.</p>
+      <a href="new.html" class="btn-outline mt-6">Explore new in</a>
+    </div>
+
+    <div class="mt-10 grid gap-12 lg:grid-cols-[1.35fr_1fr] lg:gap-16">
+      <section>
+        <div id="checkout-auth" hidden class="mb-8 border border-line bg-sand/50 px-4 py-3 text-[12px] leading-relaxed text-graphite"></div>
+
+        <form id="checkout-form" novalidate>
+          <fieldset class="border-t border-line pt-7">
+            <legend class="mb-5 text-[11px] uppercase tracking-widest2">Contact</legend>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="field-label" for="full_name">Full name</label>
+                <input class="field" id="full_name" name="full_name" type="text" autocomplete="name" required>
+              </div>
+              <div>
+                <label class="field-label" for="email">Email</label>
+                <input class="field" id="email" name="email" type="email" autocomplete="email" required>
+              </div>
+              <div>
+                <label class="field-label" for="phone">Phone</label>
+                <input class="field" id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+91 98765 43210" required>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-10 border-t border-line pt-7">
+            <legend class="mb-5 text-[11px] uppercase tracking-widest2">Shipping address</legend>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <div class="sm:col-span-2">
+                <label class="field-label" for="line1">Address</label>
+                <input class="field" id="line1" name="line1" type="text" autocomplete="address-line1" required>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="field-label" for="line2">Apartment, landmark <span class="normal-case tracking-normal text-muted/70">(optional)</span></label>
+                <input class="field" id="line2" name="line2" type="text" autocomplete="address-line2">
+              </div>
+              <div>
+                <label class="field-label" for="city">City</label>
+                <input class="field" id="city" name="city" type="text" autocomplete="address-level2" required>
+              </div>
+              <div>
+                <label class="field-label" for="state">State</label>
+                <input class="field" id="state" name="state" type="text" autocomplete="address-level1" required>
+              </div>
+              <div>
+                <label class="field-label" for="postal_code">PIN code</label>
+                <input class="field" id="postal_code" name="postal_code" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="6" required>
+              </div>
+              <div>
+                <label class="field-label" for="country">Country</label>
+                <input class="field bg-sand/40" id="country" name="country" type="text" value="India" autocomplete="country-name" readonly>
+              </div>
+              <div class="sm:col-span-2">
+                <label class="field-label" for="notes">Delivery note <span class="normal-case tracking-normal text-muted/70">(optional)</span></label>
+                <textarea class="field" id="notes" name="notes" rows="3"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-10 border-t border-line pt-7">
+            <legend class="mb-5 text-[11px] uppercase tracking-widest2">Payment</legend>
+            <div class="flex items-start gap-4 border border-ink/30 bg-sand/30 p-5">
+              <span class="mt-0.5 text-ink" aria-hidden="true">●</span>
+              <div>
+                <p class="text-[13px]">Razorpay — UPI, cards, net banking</p>
+                <p class="mt-1 text-[11px] leading-relaxed text-muted">You will be redirected to Razorpay's secure window. Payment signatures are verified on our server before your order is confirmed.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <div id="checkout-status" hidden class="mt-7"></div>
+
+          <button type="submit" id="place-order" class="btn-solid mt-7 w-full">
+            Pay securely · <span data-payable-total>₹0</span>
+          </button>
+          <p class="mt-4 text-center text-[10px] uppercase tracking-widest2 text-muted">Encrypted payment · Razorpay</p>
+        </form>
+      </section>
+
+      <aside class="lg:sticky lg:top-28 lg:self-start" aria-label="Order summary">
+        <div class="border border-line p-6 sm:p-8">
+          <h2 class="text-[11px] uppercase tracking-widest2">Order summary</h2>
+          <div id="checkout-summary" class="mt-5"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

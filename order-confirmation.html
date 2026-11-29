@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Order Confirmed — Maison Élan</title>
+  <meta name="description" content="Your Maison Élan order confirmation and payment receipt.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://maisonelan.com/order-confirmation.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Order Confirmed — Maison Élan">
+  <meta name="og:description" content="Thank you for your order.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="confirmation">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-14 lg:py-24">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="eyebrow">Maison Élan</p>
+      <h1 class="display-lg mt-3" data-confirmation-heading>Order received</h1>
+      <p class="mt-4 text-sm leading-relaxed text-graphite">A confirmation email is on its way. You can follow every step from your account.</p>
+    </div>
+
+    <div id="confirmation-setup" hidden class="mx-auto mt-8 max-w-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-[12px] leading-relaxed text-amber-900">
+      Order records need a configured Supabase project. This page has nothing to display in preview mode.
+    </div>
+
+    <div id="confirmation-loading" class="mx-auto mt-12 h-64 max-w-2xl skeleton"></div>
+    <div id="confirmation-body" hidden class="mt-12"></div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

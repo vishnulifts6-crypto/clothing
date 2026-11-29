@@ -1,0 +1,23 @@
+{
+  "name": "Maison Élan",
+  "short_name": "Élan",
+  "description": "Quiet luxury, considered for every day. Coats, tailoring, knitwear and leather accessories designed in Mumbai.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F4EF",
+  "theme_color": "#F7F4EF",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["shopping", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

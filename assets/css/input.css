@@ -1,0 +1,232 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bone: #f7f4ef;
+    --sand: #eae3d8;
+    --ink: #1b1a18;
+    --line: rgba(27, 26, 24, 0.12);
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bone text-ink font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display font-normal;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background: #1b1a18;
+    color: #f7f4ef;
+  }
+
+  :focus-visible {
+    outline: 1px solid #1b1a18;
+    outline-offset: 3px;
+  }
+
+  input, select, textarea, button {
+    font: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Hide number input spinners */
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-screen2xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply text-[10px] uppercase tracking-widest2 text-muted;
+  }
+
+  .display-xl {
+    @apply font-display text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.95];
+  }
+
+  .display-lg {
+    @apply font-display text-[clamp(2.25rem,4.5vw,3.75rem)] leading-[1];
+  }
+
+  .display-md {
+    @apply font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 whitespace-nowrap border border-ink px-7 py-3.5 text-[11px] uppercase tracking-widest2 transition-all duration-300 ease-premium disabled:cursor-not-allowed disabled:opacity-40;
+  }
+
+  .btn-solid {
+    @apply btn bg-ink text-bone hover:bg-transparent hover:text-ink;
+  }
+
+  .btn-outline {
+    @apply btn bg-transparent text-ink hover:bg-ink hover:text-bone;
+  }
+
+  .btn-light {
+    @apply btn border-bone/70 bg-transparent text-bone hover:bg-bone hover:text-ink;
+  }
+
+  .btn-quiet {
+    @apply inline-flex items-center gap-1.5 text-[11px] uppercase tracking-widest2 text-graphite underline-offset-4 hover:underline disabled:opacity-40;
+  }
+
+  .field-label {
+    @apply mb-2 block text-[10px] uppercase tracking-widest2 text-muted;
+  }
+
+  .field {
+    @apply w-full border border-line bg-transparent px-4 py-3.5 text-sm text-ink placeholder:text-muted/70 focus:border-ink focus:outline-none transition-colors;
+  }
+
+  .field-dark {
+    @apply field border-bone/25 text-bone placeholder:text-bone/50 focus:border-bone;
+  }
+
+  .link-underline {
+    @apply relative inline-block after:absolute after:bottom-0 after:left-0 after:h-px after:w-full after:origin-right after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-premium hover:after:origin-left hover:after:scale-x-100;
+  }
+
+  .product-card .card-media {
+    @apply relative overflow-hidden bg-sand;
+  }
+
+  .product-card img {
+    @apply h-full w-full object-cover transition-transform duration-[1200ms] ease-premium;
+  }
+
+  .product-card:hover img {
+    transform: scale(1.045);
+  }
+
+  .product-card .quick-actions {
+    @apply pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-3 items-center gap-2 opacity-0 transition-all duration-500 ease-premium;
+  }
+
+  .product-card:hover .quick-actions,
+  .product-card:focus-within .quick-actions {
+    @apply pointer-events-auto translate-y-0 opacity-100;
+  }
+
+  .badge {
+    @apply inline-flex items-center border border-ink/15 bg-bone/95 px-2.5 py-1 text-[9px] uppercase tracking-widest2 text-graphite backdrop-blur;
+  }
+
+  .badge-dark {
+    @apply badge border-transparent bg-ink text-bone;
+  }
+
+  .nav-link {
+    @apply text-[11px] uppercase tracking-widest2 text-graphite transition-colors hover:text-ink;
+  }
+
+  .skeleton {
+    @apply animate-shimmer bg-sand;
+    background-image: linear-gradient(90deg, #eae3d8 0px, #f2ece3 160px, #eae3d8 320px);
+    background-size: 600px 100%;
+  }
+
+  .fade-in-up {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .fade-in-up.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .split-line {
+    @apply overflow-hidden;
+  }
+
+  .rail {
+    @apply flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .drawer-panel {
+    @apply fixed inset-y-0 right-0 z-[70] flex h-full w-full max-w-md flex-col bg-bone transition-transform duration-500 ease-premium;
+  }
+
+  .admin-card {
+    @apply border border-line bg-white/60 p-6;
+  }
+
+  .admin-input {
+    @apply w-full border border-line bg-white px-3 py-2.5 text-sm focus:border-ink focus:outline-none;
+  }
+
+  .table-cell {
+    @apply px-4 py-3.5 text-left align-middle text-sm;
+  }
+
+  .chip {
+    @apply inline-flex items-center rounded-full border border-line px-3 py-1 text-[10px] uppercase tracking-widest2 text-graphite;
+  }
+
+  .chip-active {
+    @apply border-ink bg-ink text-bone;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .aspect-editorial {
+    aspect-ratio: 4 / 5;
+  }
+  .aspect-wide {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .fade-in-up {
+    opacity: 1;
+    transform: none;
+  }
+}

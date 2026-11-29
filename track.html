@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Track Your Order — Maison Élan</title>
+  <meta name="description" content="Follow your Maison Élan order from the studio to your door. Order details are visible only to the customer who placed them.">
+  <link rel="canonical" href="https://maisonelan.com/track.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="Track Your Order — Maison Élan">
+  <meta property="og:description" content="Follow your order from the studio to your door.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta property="og:url" content="https://maisonelan.com/track.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+</head>
+<body data-page="track">
+  <div id="site-header-slot"></div>
+
+  <main id="main" class="shell py-14 lg:py-20">
+    <div class="mx-auto max-w-3xl">
+      <nav aria-label="Breadcrumb" class="mb-8">
+        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+          <li><a href="index.html" class="hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-graphite">Track order</li>
+        </ol>
+      </nav>
+
+      <p class="eyebrow">Client care</p>
+      <h1 class="display-lg mt-2">Track your order</h1>
+      <p class="mt-4 max-w-xl text-sm leading-relaxed text-graphite">
+        Enter the order number from your confirmation email. For your privacy, order details are shown only when you are signed in to the account that placed the order.
+      </p>
+
+      <div id="track-setup" hidden class="mt-6 border border-amber-200 bg-amber-50 px-4 py-3 text-[12px] leading-relaxed text-amber-900">
+        Order tracking needs a configured Supabase project. This storefront is currently running in preview mode.
+      </div>
+
+      <form id="track-form" class="mt-8 flex flex-col gap-3 border border-line p-5 sm:flex-row sm:items-end" novalidate>
+        <div class="flex-1">
+          <label class="field-label" for="order-number">Order number</label>
+          <input class="field" id="order-number" name="order" type="text" placeholder="EL-2026-XXXXX" autocomplete="off" required>
+        </div>
+        <button type="submit" class="btn-solid">Track order</button>
+      </form>
+
+      <p class="mt-4 text-[11px] text-muted">
+        Don't have your order number? <a href="account.html" class="underline underline-offset-4 hover:text-ink">Sign in to your account</a> — every order lives there.
+      </p>
+
+      <div id="track-result" class="mt-10" hidden></div>
+
+      <div class="mt-14 grid gap-6 border-t border-line pt-10 sm:grid-cols-3">
+        <div>
+          <p class="eyebrow">Dispatch</p>
+          <p class="mt-2 text-[12px] leading-relaxed text-graphite">Orders leave our Mumbai studio within 1–2 working days.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Delivery</p>
+          <p class="mt-2 text-[12px] leading-relaxed text-graphite">3–7 working days across India, with tracking by email.</p>
+        </div>
+        <div>
+          <p class="eyebrow">Need help?</p>
+          <p class="mt-2 text-[12px] leading-relaxed text-graphite">Write to <a href="mailto:care@maisonelan.com" class="underline underline-offset-4">care@maisonelan.com</a> with your order number.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

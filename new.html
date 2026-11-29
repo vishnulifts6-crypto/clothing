@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New In — Autumn Winter 2026 | Maison Élan</title>
+  <meta name="description" content="The newest Maison Élan pieces: wool coats, silk dresses, fine knitwear, denim and leather accessories, delivered in small runs.">
+  <link rel="canonical" href="https://maisonelan.com/new.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Maison Élan">
+  <meta property="og:title" content="New In — Autumn Winter 2026 | Maison Élan">
+  <meta property="og:description" content="The newest pieces from the Maison Élan atelier.">
+  <meta property="og:image" content="https://maisonelan.com/assets/img/hero-campaign.jpg">
+  <meta property="og:url" content="https://maisonelan.com/new.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#F7F4EF">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <script type="module" src="assets/js/main.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://maisonelan.com/"},{"@type":"ListItem","position":2,"name":"New In","item":"https://maisonelan.com/new.html"}]}
+  </script>
+</head>
+<body data-page="listing" data-collection="new">
+  <div id="site-header-slot"></div>
+
+  <main id="main">
+    <section class="shell pt-10 lg:pt-14">
+      <nav aria-label="Breadcrumb">
+        <ol class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 text-muted">
+          <li><a href="index.html" class="hover:text-ink">Home</a></li>
+          <li aria-hidden="true">/</li>
+          <li aria-current="page" class="text-graphite">New in</li>
+        </ol>
+      </nav>
+      <div class="mt-8 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div>
+          <p class="eyebrow">Autumn / Winter 2026</p>
+          <h1 class="display-lg mt-2">New in</h1>
+          <p class="mt-4 max-w-xl text-[13px] leading-relaxed text-graphite">The season's first delivery: double-faced wool, silk crepe and vegetable-tanned leather, cut in restrained silhouettes and made in small runs.</p>
+        </div>
+        <p id="result-count" class="text-[11px] uppercase tracking-widest2 text-muted lg:pb-2">—</p>
+      </div>
+    </section>
+
+    <section class="shell mt-8">
+      <div id="category-chips" class="flex flex-wrap gap-2"></div>
+    </section>
+
+    <section class="shell mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-line py-3">
+      <div class="flex items-center gap-3">
+        <button type="button" data-open-filters class="flex items-center gap-2 text-[10px] uppercase tracking-widest2 lg:hidden">Filters</button>
+        <div id="active-filters" class="flex flex-wrap items-center gap-2"></div>
+      </div>
+      <div class="flex items-center gap-2">
+        <label for="sort-select" class="text-[10px] uppercase tracking-widest2 text-muted">Sort</label>
+        <select id="sort-select" class="border border-line bg-transparent px-3 py-2 text-[11px] uppercase tracking-widest2 text-graphite focus:border-ink focus:outline-none">
+          <option value="newest">Newest</option>
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="shell py-10" aria-label="New arrivals">
+      <div class="grid gap-10 lg:grid-cols-[220px_1fr] lg:gap-12">
+        <aside class="hidden lg:block">
+          <div data-filter-panel class="sticky top-28"></div>
+        </aside>
+        <div>
+          <div id="product-grid" class="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 lg:grid-cols-3"></div>
+          <div class="mt-14 flex justify-center">
+            <button type="button" id="load-more" class="btn-outline" hidden>Load more</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="filters-drawer" class="fixed inset-0 z-[85] hidden" role="dialog" aria-modal="true" aria-label="Filters">
+    <div class="absolute inset-0 bg-ink/40 backdrop-blur-sm" data-close-filters></div>
+    <div class="absolute inset-y-0 left-0 w-full max-w-sm overflow-y-auto bg-bone p-6">
+      <div class="flex items-center justify-between border-b border-line pb-4">
+        <p class="text-[11px] uppercase tracking-widest2">Filters</p>
+        <button type="button" data-close-filters class="text-[10px] uppercase tracking-widest2 underline underline-offset-4">Close</button>
+      </div>
+      <div data-filter-panel class="pt-6"></div>
+    </div>
+  </div>
+
+  <div id="site-footer-slot"></div>
+</body>
+</html>

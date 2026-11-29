@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Customers — Maison Élan Admin</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script type="module" src="../assets/js/admin/main.js"></script>
+</head>
+<body data-admin-page="customers" class="bg-bone">
+  <div id="admin-shell"></div>
+  <main class="lg:pl-64">
+    <div class="px-5 pt-8 sm:px-8">
+      <p class="text-[10px] uppercase tracking-widest2 text-muted">Clientele</p>
+      <h2 class="mt-1 font-display text-3xl">Customers</h2>
+    </div>
+
+    <div class="px-5 py-6 sm:px-8">
+      <div class="mb-5 flex flex-wrap items-center gap-3">
+        <input id="customer-search" type="search" class="admin-input max-w-sm" placeholder="Search by name, email or phone…" aria-label="Search customers">
+        <span id="customer-count" class="ml-auto text-[11px] uppercase tracking-widest2 text-muted"></span>
+      </div>
+      <div id="admin-content" class="overflow-x-auto border border-line bg-white/50">
+        <p class="p-6 text-sm text-muted">Loading customers…</p>
+      </div>
+      <p id="customer-error" hidden class="mt-4 border border-rose-200 bg-rose-50 px-4 py-3 text-[12px] text-rose-700"></p>
+    </div>
+  </main>
+</body>
+</html>
